@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mercadinho Muniz · Calendário de posts</title>
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#020f33;--surf:#06205f;--line:rgba(255,255,255,.16);--ink:#fff;--mut:#bccaf0;--yel:#feee02;--blue:#002b84;
+  --display:'Sora','Segoe UI',system-ui,sans-serif;--body:'Inter','Segoe UI',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace}
+*{box-sizing:border-box}
+html{color-scheme:dark;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--body)}
+h1,h2,h3{font-family:var(--display);margin:0;line-height:1.1;letter-spacing:-.02em;text-wrap:balance}
+p{margin:0}
+:focus-visible{outline:3px solid var(--yel);outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.tag{font-family:var(--mono);font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--yel)}
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line);padding:40px 0 36px}
+#net{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero .wrap{position:relative;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.hero h1{font-size:clamp(34px,6vw,62px);font-weight:800;margin:10px 0}
+.hero h1 em{font-style:normal;color:var(--yel)}
+.hero p.lead{color:var(--mut)}
+.hero img{width:170px;height:auto}
+section{padding:52px 0;border-bottom:1px solid var(--line);scroll-margin-top:8px}
+h2{font-size:clamp(26px,4vw,40px);font-weight:800;margin-top:8px}
+
+/* mini calendário */
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:22px}
+.cal .dow{font-family:var(--mono);font-size:12px;text-transform:uppercase;color:var(--mut);text-align:center;padding:2px}
+.day{min-height:86px;border:1px solid var(--line);border-radius:12px;padding:8px;background:rgba(6,32,95,.35);color:var(--mut);font-family:var(--mono);font-size:13px;text-decoration:none;display:flex;flex-direction:column;gap:6px}
+a.day{background:var(--yel);border-color:var(--yel);color:#00134a;transition:transform .2s}
+a.day:hover{transform:translateY(-3px)}
+.day b{font:700 13px/1.25 var(--display);overflow-wrap:anywhere}
+.day .wd{display:none}
+@media (max-width:760px){
+  .cal{grid-template-columns:minmax(0,1fr)}
+  .cal .dow,.cal div.day{display:none}
+  a.day{min-height:52px;flex-direction:row;align-items:center;gap:12px}
+  .day .wd{display:inline;min-width:78px}
+  .day .num{display:none}
+  .day b{font-size:15px}
+}
+
+/* semanas */
+.posts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(330px,100%),1fr));gap:18px;margin-top:24px;align-items:start}
+.post{border:1px solid var(--line);border-radius:18px;background:rgba(6,32,95,.55);padding:14px;scroll-margin-top:12px;min-width:0}
+.post.wide{grid-column:1/-1}
+.head{display:flex;align-items:center;gap:12px;margin-bottom:12px;flex-wrap:wrap}
+.date{background:var(--yel);color:#00134a;border-radius:10px;padding:6px 10px;font:500 13px var(--mono);text-transform:uppercase;white-space:nowrap}
+.head h3{font-size:18px;flex:1 1 160px}
+.post>img{width:100%;height:auto;display:block;border-radius:12px}
+.cap{margin:12px 0 0;white-space:pre-wrap;font:15px/1.55 var(--body);background:#031445;border:1px dashed rgba(254,238,2,.5);border-radius:12px;padding:12px 14px}
+.wide .cap{max-width:640px}
+.copy{margin-top:10px;font:600 14px var(--body);background:var(--yel);color:#00134a;border:0;border-radius:10px;padding:10px 16px;cursor:pointer;min-height:44px}
+.rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-color:var(--yel) transparent}
+.rail figure{flex:0 0 min(300px,76vw);margin:0;scroll-snap-align:start}
+.rail img{width:100%;height:auto;display:block;border-radius:12px}
+.rail figcaption{font:12px var(--mono);color:var(--mut);margin-top:6px}
+.ctl{display:flex;gap:8px}
+.ctl button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--surf);color:var(--ink);font-size:20px;cursor:pointer}
+.ctl button:hover{background:var(--yel);color:#00134a}
+footer{padding:36px 0 56px;color:var(--mut);font-size:14px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <canvas id="net" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div>
+      <p class="tag">Mercadinho Muniz · Macaparana, PE</p>
+      <h1>Calendário de <em>posts</em>.</h1>
+      <p class="lead">De 18/12 a 08/01: 9 posts, semana a semana, cada um com sua legenda.</p>
+    </div>
+    <img src="logo.svg" alt="Mercadinho Muniz" width="170" height="114">
+  </div>
+</header>
+
+<main>
+  <section>
+    <div class="wrap">
+      <p class="tag">Visão geral</p>
+      <h2>O que sai e quando.</h2>
+      <div class="cal" id="cal"></div>
+    </div>
+  </section>
+  <div id="weeks"></div>
+</main>
+
+<footer><div class="wrap">Mercadinho Muniz · calendário para aprovação. Toque em um dia do calendário para ver a arte e a legenda.</div></footer>
+
+<script>
+/* Para mudar data, nome ou legenda, edite só esta lista. */
+var POSTS=[
+  {data:'2026-12-18',nome:'Encarte Hortifruti',img:'hortifruti',legenda:'🥬🍅 Super Oferta de Hortifruti no Muniz!\nTudo fresquinho e com preço bom pra sua mesa.\n⏰ Promoção só até segunda (21/12). Vem aproveitar! 💙💛'},
+  {data:'2026-12-20',nome:'Semana do Açougue',img:'acougue',legenda:'🥩 Começou a Semana do Açougue!\nToscana, calabresa, galinha e queijo coalho com preço especial. Vem conferir! 💙💛'},
+  {data:'2026-12-21',nome:'Festa de Ofertas',img:'festa',legenda:'🎉 Festa de Ofertas no Muniz!\nAbasteça a despensa pagando menos. Vem pra cá! 💙💛'},
+  {data:'2026-12-22',nome:'Encarte de Natal',img:'natal',legenda:'🎄 Natal de Ofertas no Muniz!\nBebidas com preço especial pra sua ceia. Venha conferir! 🥂\n\nEvite o consumo excessivo de álcool. Venda proibida para menores de 18 anos.'},
+  {data:'2026-12-23',nome:'Carrossel de Natal',slides:'natal',legenda:'🎄 Ceia sem sufoco!\nArraste para o lado, salve a lista e envie pra quem vai preparar a ceia com você. 💙💛'},
+  {data:'2026-12-28',nome:'Encarte de Ano Novo',img:'anonovo',legenda:'🎆 Ofertas da Virada no Muniz!\nGaranta as bebidas do seu Réveillon. 🥂\n\nEvite o consumo excessivo de álcool. Venda proibida para menores de 18 anos.'},
+  {data:'2026-12-30',nome:'Carrossel de Ano Novo',slides:'ano',legenda:'🥂 Checklist da virada!\nArraste, salve e confira antes das compras. ✨'},
+  {data:'2027-01-04',nome:'Hortifruti fresquinho',img:'fresquinho',legenda:'🍍 Hortifruti fresquinho esperando por você!\nMais cor e sabor pra sua mesa. Venha escolher no Muniz. 💙💛'},
+  {data:'2027-01-08',nome:'Entregamos em casa',img:'entrega',legenda:'🛵 Seu mercado sem sair de casa!\nO Muniz entrega para você. Peça pelo WhatsApp: (81) 99340-0164 💙💛'}
+];
+var SEMANAS=['2026-12-14','2026-12-21','2026-12-28','2027-01-04'];
+var DIAS=['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'];
+var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function dia(s,mais){var p=s.split('-');return new Date(+p[0],p[1]-1,+p[2]+(mais||0));}
+function iso(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function curta(d){return String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0');}
+function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e;}
+function img(nome,alt){var i=el('img');i.src='img/'+nome+'.jpg';i.alt=alt;i.loading='lazy';return i;}
+
+/* calendário */
+var cal=document.getElementById('cal');
+DIAS.forEach(function(n){cal.appendChild(el('div','dow',n));});
+SEMANAS.forEach(function(ini){
+  for(var k=0;k<7;k++){
+    var d=dia(ini,k),post=POSTS.find(function(p){return p.data===iso(d);});
+    var c=el(post?'a':'div','day');
+    if(post)c.href='#d'+post.data;
+    c.appendChild(el('span','num',curta(d)));
+    c.appendChild(el('span','wd',DIAS[k]+' '+curta(d)));
+    if(post)c.appendChild(el('b','',post.nome));
+    cal.appendChild(c);
+  }
+});
+
+function copiar(botao,bloco){
+  var antes=botao.textContent;
+  function fim(ok){
+    botao.textContent=ok?'Copiado':'Selecione e copie';
+    if(!ok){var r=document.createRange();r.selectNodeContents(bloco);getSelection().removeAllRanges();getSelection().addRange(r);}
+    setTimeout(function(){botao.textContent=antes;},1800);
+  }
+  try{navigator.clipboard.writeText(bloco.textContent).then(function(){fim(true);},function(){fim(false);});}catch(e){fim(false);}
+}
+
+/* semanas */
+var weeks=document.getElementById('weeks');
+SEMANAS.forEach(function(ini,i){
+  var sec=el('section'),w=el('div','wrap'),grade=el('div','posts');
+  w.appendChild(el('p','tag',curta(dia(ini))+' a '+curta(dia(ini,6))));
+  w.appendChild(el('h2','','Semana '+(i+1)));
+  POSTS.filter(function(p){return p.data>=ini&&p.data<=iso(dia(ini,6));}).forEach(function(p){
+    var d=dia(p.data),card=el('article','post'+(p.slides?' wide':'')),head=el('div','head');
+    card.id='d'+p.data;
+    head.appendChild(el('span','date',DIAS[(d.getDay()+6)%7]+' '+curta(d)));
+    head.appendChild(el('h3','',p.nome));
+    card.appendChild(head);
+    if(p.slides){
+      var ctl=el('div','ctl'),rail=el('div','rail');
+      rail.tabIndex=0;rail.setAttribute('aria-label',p.nome);
+      for(var n=1;n<=6;n++){var f=el('figure');f.appendChild(img(p.slides+'-'+n,p.nome+', slide '+n+' de 6'));f.appendChild(el('figcaption','',n+'/6'));rail.appendChild(f);}
+      [['‹','Slide anterior',-1],['›','Próximo slide',1]].forEach(function(b){
+        var bt=el('button','',b[0]);bt.type='button';bt.setAttribute('aria-label',b[1]);
+        bt.addEventListener('click',function(){rail.scrollBy({left:b[2]*(rail.firstChild.offsetWidth+14),behavior:reduce?'auto':'smooth'});});
+        ctl.appendChild(bt);
+      });
+      head.appendChild(ctl);card.appendChild(rail);
+    }else{
+      card.appendChild(img(p.img,p.nome));
+    }
+    var leg=el('pre','cap',p.legenda),bt=el('button','copy','Copiar legenda');
+    bt.type='button';bt.addEventListener('click',function(){copiar(bt,leg);});
+    card.appendChild(leg);card.appendChild(bt);
+    grade.appendChild(card);
+  });
+  w.appendChild(grade);sec.appendChild(w);weeks.appendChild(sec);
+});
+
+/* rede animada do topo */
+var c=document.getElementById('net'),x=c.getContext('2d'),pts=[],W,H;
+function tamanho(){var r=c.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0);
+  pts=[];for(var i=0;i<Math.min(70,W*H/14000);i++)pts.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.4,vy:(Math.random()-.5)*.4});}
+function desenha(){
+  x.clearRect(0,0,W,H);
+  pts.forEach(function(p,i){
+    if(!reduce){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;}
+    for(var j=i+1;j<pts.length;j++){var q=pts[j],d=(p.x-q.x)*(p.x-q.x)+(p.y-q.y)*(p.y-q.y);
+      if(d<16000){x.strokeStyle='rgba(120,160,255,'+.28*(1-d/16000)+')';x.beginPath();x.moveTo(p.x,p.y);x.lineTo(q.x,q.y);x.stroke();}}
+    x.fillStyle='rgba(190,210,255,.8)';x.beginPath();x.arc(p.x,p.y,2,0,6.283);x.fill();
+  });
+  if(!reduce)requestAnimationFrame(desenha);
+}
+tamanho();desenha();
+addEventListener('resize',function(){tamanho();if(reduce)desenha();});
+</script>
+</body>
+</html>
